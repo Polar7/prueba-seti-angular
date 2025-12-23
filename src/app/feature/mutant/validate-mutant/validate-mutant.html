@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>Detector de Mutantes</h2>
+
+  <p><strong>Instrucciones:</strong></p>
+  <ul>
+    <li>Ingresa una fila de ADN <b>por línea</b></li>
+    <li>Todas las filas deben tener la <b>misma longitud</b></li>
+    <li>Solo se permiten las letras: <b>A, T, C, G</b></li>
+  </ul>
+
+  <label for="dna">Secuencia de ADN:</label>
+
+  <textarea
+    rows="6"
+    [(ngModel)]="dnaInput"
+    placeholder="ATGCGA
+CAGTGC
+TTATGT
+AGAAGG
+CCCCTA
+TCACTG">
+  </textarea>
+
+  <button (click)="validateDna()">Analizar ADN</button>
+
+  @if (result) {
+    <div class="result">
+      {{ result }}
+    </div>
+  }
+
+</div>
