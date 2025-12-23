@@ -1,10 +1,28 @@
 import { Component } from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {MatButton} from '@angular/material/button';
+import {MatIconModule} from '@angular/material/icon';
+import {MatError, MatFormField, MatInput, MatLabel} from '@angular/material/input';
+import {NgClass, NgIf} from '@angular/common';
+import {MatCard, MatCardContent, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
 
 @Component({
   selector: 'app-validate-mutant',
   imports: [
-    FormsModule
+    FormsModule,
+    MatButton,
+    MatIconModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    NgClass,
+    MatCardHeader,
+    MatCard,
+    MatCardContent,
+    MatCardTitle,
+    MatError,
+    MatCardSubtitle,
+    NgIf
   ],
   templateUrl: './validate-mutant.html',
   styleUrl: './validate-mutant.css',
@@ -45,6 +63,9 @@ export class ValidateMutant {
    */
   private isValidDna(dna: Array<string>): boolean {
     const n: number = dna.length;
+
+    if (n === 0) return false;
+
     const regex: RegExp = /^[ATCG]+$/;
 
     return dna.every(row =>

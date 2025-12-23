@@ -1,10 +1,9 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Component, signal} from '@angular/core';
 import {ValidateMutant} from './feature/mutant/validate-mutant/validate-mutant';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ValidateMutant],
+  imports: [ValidateMutant],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

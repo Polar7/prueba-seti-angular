@@ -1,32 +1,49 @@
 <div class="container">
-  <h2>Detector de Mutantes</h2>
 
-  <p><strong>Instrucciones:</strong></p>
-  <ul>
-    <li>Ingresa una fila de ADN <b>por línea</b></li>
-    <li>Todas las filas deben tener la <b>misma longitud</b></li>
-    <li>Solo se permiten las letras: <b>A, T, C, G</b></li>
-  </ul>
+  <mat-card class="card">
+    <mat-card-header>
+      <mat-card-title>🧬 Detector de Mutantes</mat-card-title>
+      <mat-card-subtitle>Ingresa la secuencia de ADN para analizar</mat-card-subtitle>
+    </mat-card-header>
 
-  <label for="dna">Secuencia de ADN:</label>
+    <mat-card-content>
+      <p><strong>Instrucciones:</strong></p>
+      <ul>
+        <li>Ingresa una fila de ADN <b>por línea</b></li>
+        <li>Todas las filas deben tener la <b>misma longitud</b></li>
+        <li>Solo se permiten las letras: <b>A, T, C, G</b></li>
+      </ul>
 
-  <textarea
-    rows="6"
-    [(ngModel)]="dnaInput"
-    placeholder="ATGCGA
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Secuencia de ADN</mat-label>
+        <textarea
+          matInput
+          rows="6"
+          [(ngModel)]="dnaInput"
+          placeholder="Ejemplo:
+ATGCGA
 CAGTGC
 TTATGT
 AGAAGG
 CCCCTA
 TCACTG">
-  </textarea>
+        </textarea>
+      </mat-form-field>
 
-  <button (click)="validateDna()">Analizar ADN</button>
+      <div class="btn-container">
+        <button mat-raised-button color="primary" (click)="validateDna()">
+          <mat-icon>biotech</mat-icon>
+          Analizar ADN
+        </button>
+      </div>
 
-  @if (result) {
-    <div class="result">
-      {{ result }}
-    </div>
-  }
+      @if (result) {
+        <div class="result">
+          {{ result }}
+        </div>
+      }
+
+    </mat-card-content>
+  </mat-card>
 
 </div>
